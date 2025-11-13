@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Tâches</title>
+</head>
+<body>
+    <h1>Tâches</h1>
+    <a href="/">Accueil</a>
+    <a href="/about">À propos</a>
+    <a href="/contact">Contact</a>
+
+    <p>Nombre total de tâches : <strong><%= tasks.length %></strong></p>
+
+    <% if (error) { %>
+        <p style="color: red; font-weight: bold;"><%= error %></p>
+    <% } %>
+
+    <h2>Ajouter une tâche</h2>
+    <form action="/tasks" method="POST">
+        <input type="text" name="title" placeholder="Titre de la tâche" required>
+        <button type="submit">Ajouter</button>
+    </form>
+
+    <h2>Liste des tâches</h2>
+    <ul>
+        <% tasks.forEach(task => { %>
+            <li>
+                <strong><%= task.title %></strong> - 
+                <% if (task.done) { %>
+                    <span style="color: green">✅ Terminée</span>
+                <% } else { %>
+                    <span style="color: red">⭕ En cours</span>
+                <% } %>
+            </li>
+        <% }) %>
+    </ul>
+</body>
+</html>
